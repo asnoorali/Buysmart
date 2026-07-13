@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink dark:bg-dark-bg dark:text-dark-text font-body antialiased;
+  }
+  ::selection {
+    @apply bg-forest text-paper;
+  }
+  :focus-visible {
+    outline: 2px solid #1f3d2b;
+    outline-offset: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: #c4a97f;
+  }
+}
+
+@layer components {
+  /* Signature element: a corner-notched garment tag, used for price/discount/status badges */
+  .tag {
+    @apply relative inline-flex items-center gap-1.5 bg-ink text-paper dark:bg-dark-text dark:text-ink px-3 py-1 text-xs font-mono uppercase tracking-tag;
+    clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+    padding-left: 16px;
+  }
+  .tag::before {
+    content: '';
+    @apply absolute left-[6px] top-1/2 -translate-y-1/2 w-1 h-1 rounded-full bg-paper dark:bg-dark-bg;
+  }
+  .tag-sale {
+    @apply bg-brick text-paper;
+  }
+  .tag-outline {
+    @apply bg-transparent border border-ink/40 text-ink dark:border-dark-text/40 dark:text-dark-text;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-tag text-ink-soft dark:text-dark-text/70;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-forest text-paper px-6 py-3 text-sm font-medium tracking-wide uppercase transition-colors hover:bg-forest-light disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 border border-ink dark:border-dark-text px-6 py-3 text-sm font-medium tracking-wide uppercase transition-colors hover:bg-ink hover:text-paper dark:hover:bg-dark-text dark:hover:text-dark-bg;
+  }
+  .input-field {
+    @apply w-full border border-line dark:border-white/10 bg-transparent px-4 py-3 text-sm focus:border-forest dark:focus:border-brass outline-none transition-colors;
+  }
+}
