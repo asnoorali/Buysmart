@@ -1,4 +1,4 @@
-# MAISON — Fashion E-Commerce Platform
+# Buysmart — Fashion E-Commerce Platform
 
 A full-stack fashion e-commerce application: Next.js/TypeScript storefront + admin dashboard,
 Express/MongoDB backend, JWT auth, Stripe payments, and a lightweight behavior-based recommendation
